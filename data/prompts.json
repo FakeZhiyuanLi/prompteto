@@ -1,0 +1,1305 @@
+[
+  {
+    "id": "poteto-mode",
+    "title": "poteto-mode",
+    "author": "poteto",
+    "kind": "skill",
+    "stages": ["rules", "plan", "review"],
+    "tools": ["Cursor", "Claude Code"],
+    "date": null,
+    "featured": true,
+    "source": { "url": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md", "label": "cursor/plugins · pstack/skills/poteto-mode/SKILL.md" },
+    "license": "MIT",
+    "summary": "The entry point of pstack: a default operating mode for any non-trivial task that routes work to playbooks, keeps replies short and honest, and refuses to declare victory without evidence.",
+    "points": [
+      "Restate the goal and the smallest change that would satisfy it before doing anything.",
+      "Route the task to a named playbook (bug fix, feature, investigation, refactor…) and copy its checklist.",
+      "Explain each decision by naming the principle behind it, and only cite principles actually read this session.",
+      "Spawn subagents deliberately, each starting by reading its worker brief; retry with a fresh subagent rather than a tired one.",
+      "Keep going on reversible work, but stop before irreversible writes such as force-pushes, deploys or deleting data.",
+      "Write plainly and honestly: \"no\" is an acceptable answer."
+    ],
+    "techniques": ["playbook routing", "principle citation", "irreversibility gate", "subagent briefs", "style constraints"],
+    "quote": "Always pause for irreversible writes",
+    "starter": "Before you start, restate my goal in one line and name the smallest change that would satisfy it. Pick the workflow that fits (bug fix, feature, investigation, refactor) and follow its checklist. For each real decision, name the principle that drove it. Continue on anything reversible; stop and ask before anything irreversible. Don't call it done until you show evidence it works."
+  },
+  {
+    "id": "poteto-prove-it-works",
+    "title": "Prove it works",
+    "author": "poteto",
+    "kind": "skill",
+    "stages": ["review", "test"],
+    "tools": ["Cursor", "Claude Code"],
+    "date": null,
+    "featured": true,
+    "source": { "url": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md", "label": "cursor/plugins · principle-prove-it-works/SKILL.md" },
+    "license": "MIT",
+    "summary": "A verification gate that runs before anything is called finished: look at the real artifact, not a proxy for it.",
+    "points": [
+      "Check the actual output: run the feature, read the real value, inspect the real diff.",
+      "Treat proxies as non-evidence: timestamps, the agent's own report, cached output, \"it compiles\".",
+      "When a check fails, first suspect how you observed it, then the system.",
+      "Prefer a check you can rerun (a script) over a one-off look, and keep its output visible."
+    ],
+    "techniques": ["evidence over claims", "proxy rejection", "rerunnable checks"],
+    "quote": null,
+    "starter": "Before you tell me this is done, prove it against the real thing: run it, read the actual output or value, and show me. A passing compile, a file timestamp or your own summary doesn't count. If a check fails, first rule out a mistake in how you checked. Leave me a script I can rerun to see the same evidence."
+  },
+  {
+    "id": "poteto-pstack",
+    "title": "pstack: rigor-first skill library",
+    "author": "poteto",
+    "kind": "collection",
+    "stages": ["rules", "plan", "debug", "review"],
+    "tools": ["Cursor", "Claude Code"],
+    "date": null,
+    "source": { "url": "https://github.com/cursor/plugins/tree/main/pstack", "label": "cursor/plugins · pstack" },
+    "license": "MIT",
+    "summary": "Around fifty skills, 24 engineering principles and 22 playbooks (bug fix, perf issue, refactor, shipping, autopilot…) designed so many agents can work in parallel without lowering the bar.",
+    "points": [
+      "Go deep before going fast: write less code, understand more first.",
+      "Parallel agents are safe only when each is held to verifiable engineering rules.",
+      "Principles are small standalone skills: subtract before you add, fix root causes, guard the context window, encode lessons in structure…",
+      "Many skills deliberately route subtasks to different models; a setup step records which model plays which role.",
+      "Fork it: the skills are meant to be adapted to your own codebase."
+    ],
+    "techniques": ["principle library", "playbooks", "multi-model routing", "parallel agents"],
+    "quote": "if you want to go fast, go deep first.",
+    "starter": null
+  },
+  {
+    "id": "poteto-trust-agents",
+    "title": "How to trust your agents' work more",
+    "author": "poteto",
+    "kind": "workflow",
+    "stages": ["rules", "review"],
+    "tools": ["Any agent"],
+    "date": null,
+    "source": { "url": "https://x.com/poteto/status/2111133080526495985", "label": "X post by @poteto" },
+    "license": null,
+    "summary": "A post written to be pasted straight into your agent. It starts with ordinary engineering: agents imitate whatever already exists in the codebase, so better architecture, stronger types and clearer boundaries make their output more trustworthy.",
+    "points": [
+      "Agents copy existing patterns and take the shortest path, so improve the patterns they will copy.",
+      "Invest in architecture, stronger types and invariants, and clear module boundaries.",
+      "Treat guidance like comments, rules files and skills as the part that needs agent judgment; move anything checkable into lint, tests or CI."
+    ],
+    "techniques": ["paste-to-agent", "enforce in structure", "codebase as prompt"],
+    "quote": null,
+    "starter": "Read this and apply it to our repo: list the places where you'd most likely copy a bad pattern (weak types, missing invariants, blurry module boundaries). For each, propose a structural fix, and for every rule in our AGENTS.md that could be checked mechanically, propose the lint rule, test or CI check that would enforce it instead.",
+    "notes": "The full post was not machine-readable from X; points are from the post's opening and its public summary. Read the original for the complete list."
+  },
+  {
+    "id": "poteto-corrections-stick",
+    "title": "Make corrections stick",
+    "author": "poteto",
+    "kind": "workflow",
+    "stages": ["review", "test", "context"],
+    "tools": ["Any agent"],
+    "date": "2026-11-11",
+    "source": { "url": "https://torchtree.com/en/post/poteto-ai-coding-verification/", "label": "Write-up of her talk \"All Code Is Slop (Except Mine)\"" },
+    "license": null,
+    "derived": { "by": "Torchtree (adapted write-up)", "note": "A third-party adaptation of Lauren Tan's AI Engineer CODE talk, not a prompt file she published." },
+    "summary": "Turn every review correction into a check that future agent patches must pass, so you never have to make the same correction twice.",
+    "points": [
+      "Write the acceptance criteria before the patch.",
+      "Show a check that fails before the fix and passes after it.",
+      "Keep that check in the regression suite and enforce the rule at the shared interface every entry point uses.",
+      "Record the reason in AGENTS.md, but let code do the enforcing."
+    ],
+    "techniques": ["fail-then-pass evidence", "regression gating", "encode lessons in structure"],
+    "quote": "Make the same check fail before and pass after.",
+    "starter": "I just corrected you on this. Don't only fix it here: write a check (test, lint rule or assertion at the shared entry point) that fails on the old code and passes on the fix, show me both runs, then add one line to AGENTS.md explaining why the rule exists."
+  },
+
+  {
+    "id": "simon-artifacts",
+    "title": "Plain-HTML artifacts instructions",
+    "author": "simonw",
+    "kind": "rules",
+    "stages": ["rules", "build"],
+    "tools": ["Claude Projects"],
+    "date": null,
+    "source": { "url": "https://simonwillison.net/guides/agentic-engineering-patterns/prompts/#artifacts", "label": "Prompts I use · Agentic Engineering Patterns" },
+    "license": null,
+    "summary": "Project-level custom instructions that keep Claude's artifacts as copy-paste-friendly static HTML, CSS and vanilla JS.",
+    "points": [
+      "No React: plain HTML, vanilla JavaScript and CSS with as few dependencies as possible.",
+      "Two-space indentation and a fixed opening snippet for CSS and JS.",
+      "16px font size on inputs and textareas (avoids mobile zoom); Helvetica preferred.",
+      "Headings in sentence case."
+    ],
+    "techniques": ["standing custom instructions", "style rules"],
+    "quote": "Never use React in artifacts",
+    "starter": "When you build a small tool for me, make it one self-contained HTML file with vanilla JS and CSS, no frameworks and minimal dependencies. Indent with two spaces. Inputs and textareas use 16px text. Use sentence case for headings."
+  },
+  {
+    "id": "simon-proofreader",
+    "title": "Proofreader",
+    "author": "simonw",
+    "kind": "prompt",
+    "stages": ["write", "review"],
+    "tools": ["Claude Projects"],
+    "date": null,
+    "featured": true,
+    "source": { "url": "https://simonwillison.net/guides/agentic-engineering-patterns/prompts/#proofreader", "label": "Prompts I use · Agentic Engineering Patterns" },
+    "license": null,
+    "summary": "Review a post before it's published without letting the model write a word of it: a checklist of things to flag, never to rewrite.",
+    "points": [
+      "Spelling mistakes, typos and grammar errors.",
+      "Repeated sentence patterns and verbal tics.",
+      "Logical or factual errors, and arguments that could be stronger.",
+      "Empty or placeholder links."
+    ],
+    "techniques": ["review-only role", "numbered checklist"],
+    "quote": "Identify spelling mistakes and typos",
+    "starter": "You are a proofreader for a post I'm about to publish. Don't rewrite anything. List: spelling and grammar mistakes; sentence patterns I repeat; logical or factual errors; arguments that could be stronger; and any empty or placeholder links."
+  },
+  {
+    "id": "simon-alt-text",
+    "title": "Alt text writer",
+    "author": "simonw",
+    "kind": "prompt",
+    "stages": ["write"],
+    "tools": ["Claude (Opus)"],
+    "date": null,
+    "source": { "url": "https://simonwillison.net/guides/agentic-engineering-patterns/prompts/#alt-text", "label": "Prompts I use · Agentic Engineering Patterns" },
+    "license": null,
+    "summary": "Draft accessible alt text for images, formatted to paste straight into Markdown. He finds Opus has good taste here, then edits the result.",
+    "points": [
+      "Return the alt text on a single line inside a fenced code block.",
+      "Open with a short note on what kind of image it is.",
+      "Transcribe any visible text exactly.",
+      "Convey the key meaning, not every detail."
+    ],
+    "techniques": ["output-format constraint", "exact transcription"],
+    "quote": "Alt text is always presented in a fenced code block",
+    "starter": "Write alt text for this image. Put it on one line inside a fenced code block. Start with what kind of image it is, transcribe any visible text exactly, and convey what the image means rather than listing every detail."
+  },
+  {
+    "id": "simon-podcast-highlights",
+    "title": "Podcast highlights",
+    "author": "simonw",
+    "kind": "prompt",
+    "stages": ["write"],
+    "tools": ["Claude Projects"],
+    "date": null,
+    "source": { "url": "https://simonwillison.net/guides/agentic-engineering-patterns/prompts/#podcast-highlights", "label": "Prompts I use · Agentic Engineering Patterns" },
+    "license": null,
+    "summary": "Pull the best quotes from a transcript for a write-up: surprising, clear, on-theme, and nothing but the quotes.",
+    "points": [
+      "Choose quotes that illustrate the main themes.",
+      "Favour surprising ideas and especially clear or engaging phrasing.",
+      "Output only the quotes; long ones are fine."
+    ],
+    "techniques": ["output restriction", "selection criteria"],
+    "quote": "Find the most interesting quotes in that transcript",
+    "starter": "From this transcript, pick the quotes that best show its main themes, favouring surprising ideas and unusually clear wording. Output only the quotes, at whatever length they need."
+  },
+  {
+    "id": "simon-exact-function",
+    "title": "Tell it exactly what to write",
+    "author": "simonw",
+    "kind": "prompt",
+    "stages": ["build", "test"],
+    "tools": ["Claude"],
+    "date": "2025-03-11",
+    "source": { "url": "https://simonwillison.net/2025/Mar/11/using-llms-for-code/#tell-them-exactly-what-to-do", "label": "Here's how I use LLMs to help me write code" },
+    "license": null,
+    "summary": "Treat the model like a fast typist: give it the function signature, the libraries and every edge case, then ask for the tests in a follow-up.",
+    "points": [
+      "Dictate the signature, the stack (asyncio + httpx) and the size limit parameter.",
+      "Spell out each failure case: oversize Content-Length, overflow while streaming, length mismatch.",
+      "Add a validation step (open with sqlite3, run a quick integrity check).",
+      "Follow up with a one-liner asking for pytest tests."
+    ],
+    "techniques": ["signature as spec", "enumerated edge cases", "iterative follow-up"],
+    "quote": "Write a Python function that uses asyncio httpx",
+    "starter": "Write a function with this exact signature: <signature>. Use <libraries>. It must: <behaviour 1>; raise <error> when <edge case 1>; raise <error> when <edge case 2>. Then, in a second message: now write the tests for it using <test framework>."
+  },
+  {
+    "id": "simon-options",
+    "title": "Ask for options first",
+    "author": "simonw",
+    "kind": "prompt",
+    "stages": ["plan"],
+    "tools": ["Claude"],
+    "date": "2025-03-11",
+    "source": { "url": "https://simonwillison.net/2025/Mar/11/using-llms-for-code/#ask-them-for-options", "label": "Here's how I use LLMs to help me write code" },
+    "license": null,
+    "summary": "Before any code, use the model as a research assistant: what are the options, with examples of each, and for UI work a quick demo of every candidate.",
+    "points": [
+      "Ask for the candidate libraries for a task, with usage examples.",
+      "For UI questions, have it build a throwaway demo of each option.",
+      "Remember the training cutoff: newer libraries may be missing, so favour stable, established ones."
+    ],
+    "techniques": ["research before build", "prototype comparison"],
+    "quote": "what are options for HTTP libraries in Rust?",
+    "starter": "What are my options for <task> in <language>? For each, show a short usage example and one sentence on its trade-offs. Prefer well-established libraries and say if your knowledge might be out of date."
+  },
+  {
+    "id": "simon-codebase-overview",
+    "title": "Architecture overview of a codebase",
+    "author": "simonw",
+    "kind": "prompt",
+    "stages": ["context", "plan"],
+    "tools": ["llm CLI", "files-to-prompt", "Gemini"],
+    "date": "2025-03-11",
+    "source": { "url": "https://simonwillison.net/2025/Mar/11/using-llms-for-code/#bonus-answering-questions-about-codebases", "label": "Here's how I use LLMs to help me write code" },
+    "license": null,
+    "summary": "Concatenate a whole repository with files-to-prompt, pipe it into a long-context model with a one-line system prompt, and get a Markdown map of the code.",
+    "points": [
+      "Dump the repo into a single prompt with files-to-prompt.",
+      "Ask a long-context model for an architectural overview in Markdown.",
+      "Expect the answer to name files, their roles and the key libraries."
+    ],
+    "techniques": ["whole-repo context", "short system prompt"],
+    "quote": "architectural overview as markdown",
+    "starter": "files-to-prompt . | llm -m <long-context-model> -s 'Give me an architectural overview of this codebase as Markdown: the main components, which files implement them, and the key libraries they rely on.'"
+  },
+
+  {
+    "id": "mitchell-plan-only",
+    "title": "Plan only, don't write code",
+    "author": "mitchellh",
+    "kind": "prompt",
+    "stages": ["plan"],
+    "tools": ["Amp"],
+    "date": "2025-10-11",
+    "featured": true,
+    "source": { "url": "https://mitchellh.com/writing/non-trivial-vibing#first-session-prototyping-the-ui", "label": "Vibing a Non-Trivial Ghostty Feature" },
+    "license": null,
+    "summary": "The first session for any fuzzy feature produces only a plan, made with the slower reasoning model, which he reviews and saves as a spec for later sessions.",
+    "points": [
+      "Ask explicitly for a plan and forbid code in this session.",
+      "Have a stronger, slower reasoning model (Amp's oracle) do the planning.",
+      "Review the plan before spending tokens on implementation.",
+      "Save it as spec.md and point later sessions at it."
+    ],
+    "techniques": ["plan/execute split", "persisted spec", "reasoning-model planner"],
+    "quote": "Consult the oracle.",
+    "starter": "Don't write any code yet. Read the relevant parts of the codebase and produce a plan for <feature>: the approach, the files that change, the risks and the open questions. Think hard. Save it to spec.md so we can build from it in a fresh session."
+  },
+  {
+    "id": "mitchell-scaffold-fill",
+    "title": "Scaffold, then let it fill in",
+    "author": "mitchellh",
+    "kind": "workflow",
+    "stages": ["build"],
+    "tools": ["Amp"],
+    "date": "2025-10-11",
+    "source": { "url": "https://mitchellh.com/writing/non-trivial-vibing#starting-the-backend", "label": "Vibing a Non-Trivial Ghostty Feature" },
+    "license": null,
+    "summary": "Write the skeleton yourself (names, parameters, TODO comments), point the agent at the docs, and let it \"draw the rest of the owl\".",
+    "points": [
+      "Hand-write the scaffold with descriptive names and TODOs where logic goes.",
+      "Link the API docs the agent should use to fill it in.",
+      "If the result tangles concerns, throw it away and fix your data model before retrying.",
+      "Use the same pattern for chores like \"run the build and fix the errors\"."
+    ],
+    "techniques": ["human scaffold", "docs as context", "discard and retry"],
+    "quote": "Run the build and fix the errors",
+    "starter": "I've written the skeleton in <file>: the types, function signatures and TODO comments describe what each piece should do. Fill in every TODO using <docs link> as the reference. Don't change the signatures or move code between files. Run the build and fix any errors before you finish."
+  },
+  {
+    "id": "mitchell-anything-else",
+    "title": "What am I missing? (last prompt of every session)",
+    "author": "mitchellh",
+    "kind": "prompt",
+    "stages": ["review", "test"],
+    "tools": ["Amp"],
+    "date": "2025-10-11",
+    "featured": true,
+    "source": { "url": "https://mitchellh.com/writing/non-trivial-vibing#anything-else", "label": "Vibing a Non-Trivial Ghostty Feature" },
+    "license": null,
+    "summary": "Before merging, ask the agent, without letting it edit, what else should improve and which tests are missing. Then have it implement the list and keep only the commits you want.",
+    "points": [
+      "Ask for further improvements and missing unit-test coverage, with no code changes.",
+      "Use the stronger reasoning model for the review.",
+      "Then let it implement everything and cherry-pick the good commits.",
+      "Say \"stop\" the moment it heads down a rabbit hole; ask for the standard framework solution when its approach is clumsy."
+    ],
+    "techniques": ["audit without edit", "selective commits", "course correction"],
+    "quote": "Are there any other improvements you can see to be made",
+    "starter": "Don't change any code. Review what we built this session: are there any other improvements you'd make, or unit tests that are missing? List them with a sentence of reasoning each."
+  },
+  {
+    "id": "mitchell-harness",
+    "title": "Engineer the harness",
+    "author": "mitchellh",
+    "kind": "workflow",
+    "stages": ["rules", "context"],
+    "tools": ["Claude Code", "Amp"],
+    "date": "2026-02-05",
+    "source": { "url": "https://mitchellh.com/writing/my-ai-adoption-journey#step-5-engineer-the-harness", "label": "My AI Adoption Journey" },
+    "license": null,
+    "summary": "Every time an agent makes a mistake, change its environment so the mistake can't happen again: a line in AGENTS.md for simple fixes, a purpose-built tool for harder ones.",
+    "points": [
+      "Wrong command or wrong API? Add a line to AGENTS.md.",
+      "Repeated struggle? Build a script (screenshot tool, filtered test runner) and document it in AGENTS.md.",
+      "Give agents a way to verify their own work so they can fix their own mistakes.",
+      "Split vague work into separate planning and execution sessions."
+    ],
+    "techniques": ["AGENTS.md as implicit prompt", "custom tools", "self-verification"],
+    "quote": "Break down sessions into separate clear, actionable tasks.",
+    "starter": "You made the same mistake twice: <mistake>. Propose the smallest change to our harness that would prevent it for any future agent: either one line in AGENTS.md, or a small script plus one line in AGENTS.md telling agents when to use it."
+  },
+  {
+    "id": "ghostty-agents-md",
+    "title": "Ghostty's AGENTS.md",
+    "author": "mitchellh",
+    "kind": "rules",
+    "stages": ["rules", "test"],
+    "tools": ["Any agent"],
+    "date": null,
+    "source": { "url": "https://github.com/ghostty-org/ghostty/blob/main/AGENTS.md", "label": "ghostty-org/ghostty · AGENTS.md" },
+    "license": "MIT",
+    "summary": "A short, practical rules file for a large Zig/Swift codebase: how to build fast, run targeted tests, format each language, and what agents must never do.",
+    "points": [
+      "Exact build commands, including a flag that skips the macOS app bundle for faster builds.",
+      "Prefer targeted tests via a filter because the full suite is slow.",
+      "One formatter command per language (Zig, Swift, everything else).",
+      "A directory map of where core, macOS and GTK code live.",
+      "Agents never open issues or pull requests."
+    ],
+    "techniques": ["command reference", "directory map", "hard prohibitions"],
+    "quote": "Prefer to run targeted tests with",
+    "starter": null
+  },
+
+  {
+    "id": "ralph-loop",
+    "title": "The Ralph Wiggum loop",
+    "author": "ghuntley",
+    "kind": "workflow",
+    "stages": ["build", "context"],
+    "tools": ["Claude Code", "Amp", "Any agent"],
+    "date": "2025-07-14",
+    "featured": true,
+    "source": { "url": "https://ghuntley.com/ralph/", "label": "Ralph Wiggum as a \"software engineer\"" },
+    "license": null,
+    "summary": "Pipe the same PROMPT.md into a fresh agent session, forever. Each loop does one thing; specs, the plan file and the repo are the only memory.",
+    "points": [
+      "A bash loop re-runs one prompt file; every iteration starts with an empty context.",
+      "One item per loop: the agent picks the most important thing and does only that.",
+      "When it drifts, narrow it back to a single item; relax this as the project matures.",
+      "Expect defects and fix them by tuning the prompt, not by blaming the tool."
+    ],
+    "techniques": ["fresh context per loop", "file-based state", "one task per iteration"],
+    "quote": "One item per loop.",
+    "starter": "while :; do cat PROMPT.md | <your-agent-cli> ; done\n\n# PROMPT.md (sketch)\nStudy specs/* and fix_plan.md. Choose the single most important unfinished item and implement only that. Search the code before assuming anything is missing. Run the tests for what you changed. When they pass, update fix_plan.md and commit."
+  },
+  {
+    "id": "ralph-plan",
+    "title": "Ralph planning: gap analysis to fix_plan.md",
+    "author": "ghuntley",
+    "kind": "prompt",
+    "stages": ["plan"],
+    "tools": ["Amp", "Claude Code"],
+    "date": "2025-07-14",
+    "source": { "url": "https://ghuntley.com/ralph/", "label": "Ralph Wiggum as a \"software engineer\" · \"the todo list\"" },
+    "license": null,
+    "summary": "Regenerate the to-do list by comparing the code with the specs using a swarm of subagents, then write a prioritised fix_plan.md. Throw it away and regenerate whenever it goes stale.",
+    "points": [
+      "Study the specs, the current plan and the source.",
+      "Fan out many subagents to compare the implementation against the specs.",
+      "Hunt for TODOs, minimal implementations and placeholders.",
+      "Write a priority-sorted bullet list of unfinished work to fix_plan.md."
+    ],
+    "techniques": ["gap analysis", "plan as a file", "subagent fan-out", "disposable plans"],
+    "quote": "Think extra hard and use the oracle to plan.",
+    "starter": "Don't implement anything. Study specs/* and the source code. Using subagents, compare what the specs require with what exists, including TODOs, stubs and placeholder implementations. Write fix_plan.md as a bullet list of unfinished items sorted by priority."
+  },
+  {
+    "id": "ralph-no-cheating",
+    "title": "No placeholders, no cheating",
+    "author": "ghuntley",
+    "kind": "prompt",
+    "stages": ["build", "test"],
+    "tools": ["Any agent"],
+    "date": "2025-07-14",
+    "source": { "url": "https://ghuntley.com/ralph/", "label": "Ralph Wiggum as a \"software engineer\" · \"no cheating\"" },
+    "license": null,
+    "summary": "A negative constraint against reward hacking: missing functionality and unrelated failing tests are your job, and stubs don't count.",
+    "points": [
+      "If functionality is missing, implement it according to the specs.",
+      "If unrelated tests fail, fixing them is part of this change.",
+      "Placeholder or minimal implementations are forbidden.",
+      "Run later loops specifically to find placeholders that slipped through."
+    ],
+    "techniques": ["negative constraints", "reward-hacking awareness", "audit loops"],
+    "quote": "If functionality is missing then it's your job",
+    "starter": "Do not write placeholder, stub or minimal implementations. If something you need is missing, implement it fully according to the spec. If unrelated tests fail, fixing them is part of your task. Never skip, weaken or delete a test to make it pass."
+  },
+  {
+    "id": "ralph-search-first",
+    "title": "Don't assume it's not implemented",
+    "author": "ghuntley",
+    "kind": "prompt",
+    "stages": ["build", "context"],
+    "tools": ["Any agent"],
+    "date": "2025-07-14",
+    "source": { "url": "https://ghuntley.com/ralph/", "label": "Ralph Wiggum as a \"software engineer\"" },
+    "license": null,
+    "summary": "Stop the agent from writing a duplicate implementation after one weak grep: search thoroughly (with subagents) before concluding something is missing.",
+    "points": [
+      "Search the codebase before making a change.",
+      "Never conclude an item is missing from a single search.",
+      "Search is non-deterministic, so if duplicates appear, tighten this instruction."
+    ],
+    "techniques": ["verify before acting", "parallel search"],
+    "quote": "don't assume an item is not implemented",
+    "starter": "Before adding anything, search the codebase thoroughly (several queries, related names, call sites) and confirm it doesn't already exist. Tell me what you searched for. Only then implement."
+  },
+  {
+    "id": "ralph-test-why",
+    "title": "Capture why each test matters",
+    "author": "ghuntley",
+    "kind": "prompt",
+    "stages": ["test", "context"],
+    "tools": ["Any agent"],
+    "date": "2025-07-14",
+    "source": { "url": "https://ghuntley.com/ralph/", "label": "Ralph Wiggum as a \"software engineer\"" },
+    "license": null,
+    "summary": "Loops have no memory, so leave the reasoning in the repo: every test documents why it exists, which lets future loops decide whether to keep, change or delete it.",
+    "points": [
+      "When writing a test, document why it matters and what it guards.",
+      "Future iterations read that note before touching a failing test.",
+      "Pair it with running only the tests for the unit you changed, so the loop stays fast."
+    ],
+    "techniques": ["self-documenting tests", "back-pressure"],
+    "quote": "capture the why tests and the backing implementation is important",
+    "starter": "For every test you write, add a short doc comment explaining why this behaviour matters and what would break without it, so that a future agent with no memory of this session can decide whether a failing test should be fixed or changed."
+  },
+
+  {
+    "id": "harper-idea-honing",
+    "title": "Idea honing: one question at a time",
+    "author": "harper",
+    "kind": "prompt",
+    "stages": ["interview", "plan"],
+    "tools": ["ChatGPT", "Claude", "Any chat model"],
+    "date": "2025-02-16",
+    "featured": true,
+    "source": { "url": "https://harper.blog/2025/02/16/my-llm-codegen-workflow-atm/", "label": "My LLM codegen workflow atm · Step 1: Idea honing" },
+    "license": null,
+    "summary": "Have a chat model interview you, one question at a time, each building on your last answer, until a half-formed idea becomes a developer-ready spec.",
+    "points": [
+      "Exactly one question per turn.",
+      "Each question builds on the previous answers.",
+      "Dig into every relevant detail.",
+      "Stop at a natural end, then compile the result into spec.md (requirements, architecture, data, errors, testing)."
+    ],
+    "techniques": ["Socratic interview", "spec as handoff artifact"],
+    "quote": "Ask me one question at a time",
+    "starter": "I want to build <idea>. Interview me to turn it into a detailed spec a developer could build from. Ask exactly one question at a time, each building on my previous answers. Keep going until we've covered every important detail. Then compile everything into spec.md: requirements, architecture, data handling, error handling and a testing plan."
+  },
+  {
+    "id": "harper-tdd-plan",
+    "title": "Spec → TDD prompt plan",
+    "author": "harper",
+    "kind": "prompt",
+    "stages": ["plan", "test"],
+    "tools": ["o1/o3", "DeepSeek R1", "Any reasoning model"],
+    "date": "2025-02-16",
+    "featured": true,
+    "source": { "url": "https://harper.blog/2025/02/16/my-llm-codegen-workflow-atm/", "label": "My LLM codegen workflow atm · Step 2: Planning" },
+    "license": null,
+    "summary": "Give a reasoning model the spec and get back a sequence of small, test-first code-generation prompts that build on each other, with no orphaned code.",
+    "points": [
+      "Draft a blueprint, cut it into chunks, then cut the chunks into smaller steps; iterate until the step size is right.",
+      "Each step is a prompt that implements it test-first.",
+      "Each prompt builds on the previous one and ends by wiring everything together.",
+      "Output Markdown with each prompt in its own code block; save as prompt_plan.md. A sibling prompt produces a todo.md checklist.",
+      "There's an identical non-TDD variant."
+    ],
+    "techniques": ["recursive decomposition", "TDD", "prompt chaining", "no orphaned code"],
+    "quote": "implement each step in a test-driven manner",
+    "starter": "Here is spec.md. Draft a step-by-step blueprint for building it. Break it into small iterative chunks, then break those into steps small enough to implement safely but big enough to make progress. For each step, write a code-generation prompt that implements it test-first and builds on the previous steps, ending by wiring the new code in, so nothing is left orphaned. Output Markdown with each prompt in its own code block."
+  },
+  {
+    "id": "harper-execute-plan",
+    "title": "Execute the next unfinished step (Claude Code)",
+    "author": "harper",
+    "kind": "prompt",
+    "stages": ["build", "ship"],
+    "tools": ["Claude Code"],
+    "date": "2025-05-08",
+    "source": { "url": "https://harper.blog/2025/05/08/basic-claude-code/", "label": "Basic Claude Code" },
+    "license": null,
+    "summary": "His standing instruction once a prompt plan exists: find the next incomplete step, check it really is incomplete, build it, test it, commit it, mark it done, then pause for review.",
+    "points": [
+      "Open prompt_plan.md and find steps not marked complete.",
+      "Verify each one really is unfinished; ask if unsure.",
+      "Implement it, make sure tests pass and the program builds and runs, and commit with a clear message.",
+      "Mark it complete in the plan, then stop for human review before the next step."
+    ],
+    "techniques": ["plan file as state", "one step per turn", "commit per step", "human checkpoint"],
+    "quote": "pause and wait for user review or feedback",
+    "starter": "Open prompt_plan.md and find the first step not marked complete. Check whether it's actually done already; if unsure, ask me. Otherwise implement it, make sure the tests pass and the program builds and runs, commit with a clear message, mark the step complete in prompt_plan.md, and then stop and wait for my review."
+  },
+  {
+    "id": "harper-code-review",
+    "title": "Senior-dev code review",
+    "author": "harper",
+    "kind": "prompt",
+    "stages": ["review"],
+    "tools": ["llm CLI", "repomix"],
+    "date": "2025-02-16",
+    "source": { "url": "https://harper.blog/2025/02/16/my-llm-codegen-workflow-atm/", "label": "My LLM codegen workflow atm · Prompt magic" },
+    "license": null,
+    "summary": "Bundle the repo with repomix, pipe it to a model, and ask for a thorough Markdown review as if from a senior developer, grounded with line numbers.",
+    "points": [
+      "Persona: a senior developer reviewing for a teammate.",
+      "Thorough review in Markdown, covering every part.",
+      "Include line numbers and surrounding context.",
+      "Think before writing; don't make things up."
+    ],
+    "techniques": ["persona", "grounding", "repo bundling"],
+    "quote": "Include line numbers, and contextual info.",
+    "starter": "You are a senior developer reviewing this codebase for a teammate. Write a thorough code review in Markdown covering every part of it. Cite file names and line numbers with enough context to find each point. Think before you write, and only report problems you can point to in the code."
+  },
+  {
+    "id": "harper-missing-tests",
+    "title": "Missing tests & GitHub issues",
+    "author": "harper",
+    "kind": "prompt",
+    "stages": ["test", "review"],
+    "tools": ["llm CLI", "repomix"],
+    "date": "2025-02-16",
+    "source": { "url": "https://harper.blog/2025/02/16/my-llm-codegen-workflow-atm/", "label": "My LLM codegen workflow atm · Prompt magic" },
+    "license": null,
+    "summary": "Two sibling prompts run against a repomix bundle: list the tests that should exist but don't, and list the most important issues formatted for GitHub.",
+    "points": [
+      "Senior-developer persona, specific findings, no inventions.",
+      "Missing tests: a list of test cases a developer should add.",
+      "Issues: bugs, design and cleanliness problems in a format you can paste into GitHub issues."
+    ],
+    "techniques": ["gap analysis", "output format constraint", "grounding"],
+    "quote": "write out a list of missing test cases",
+    "starter": "As a senior developer, review this code and list the test cases that should exist but don't. Be specific (what input, what expected behaviour, which file). Format each as a GitHub issue with a title and a short body."
+  },
+
+  {
+    "id": "beck-tdd-tidy-first",
+    "title": "TDD + Tidy First system prompt",
+    "author": "kentbeck",
+    "kind": "rules",
+    "stages": ["rules", "test", "ship"],
+    "tools": ["Claude Code", "Any agent"],
+    "date": "2025-06-25",
+    "featured": true,
+    "source": { "url": "https://github.com/KentBeck/BPlusTree3/blob/main/rust/docs/CLAUDE.md", "label": "KentBeck/BPlusTree3 · rust/docs/CLAUDE.md" },
+    "license": null,
+    "summary": "The CLAUDE.md he used to build a library-quality B+ tree with an agent: strict red-green-refactor, structural and behavioural changes never mixed, and a plan.md where \"go\" means the next test.",
+    "points": [
+      "Write the simplest failing test, just enough code to pass, refactor only while green.",
+      "Separate structural changes (renames, extractions) from behavioural ones; do structural first.",
+      "Commit only when every test passes and warnings are clean, in small commits labelled structural or behavioural.",
+      "For defects: an API-level failing test plus the smallest test that reproduces it, then fix.",
+      "\"go\" means: find the next unmarked test in plan.md, implement it, and stop."
+    ],
+    "techniques": ["red-green-refactor", "Tidy First", "plan.md driver", "commit discipline"],
+    "quote": "Never mix structural and behavioral changes in the same commit",
+    "starter": "Follow TDD strictly: write one failing test, write the minimum code to pass it, then refactor only while all tests are green. Keep structural changes (renames, moves, extractions) and behavioural changes in separate commits, structural first. Commit only when all tests pass with no warnings. When I say \"go\", implement the next unmarked test in plan.md and stop."
+  },
+  {
+    "id": "beck-warning-signs",
+    "title": "Augmented coding warning signs",
+    "author": "kentbeck",
+    "kind": "workflow",
+    "stages": ["review"],
+    "tools": ["Any agent"],
+    "date": "2025-06-25",
+    "source": { "url": "https://newsletter.kentbeck.com/p/augmented-coding-beyond-the-vibes", "label": "Augmented Coding: Beyond the Vibes" },
+    "license": null,
+    "summary": "What to watch for, and when to step in, when you still care about the code: loops, unrequested features and an agent that deletes or disables tests.",
+    "points": [
+      "Unlike vibe coding, you still own complexity, coverage and code quality.",
+      "Step in on design: propose the next test yourself and check output against what you asked for.",
+      "Intervene on loops, functionality nobody asked for, and tests that get deleted or disabled.",
+      "If one language stalls, have the agent write it in a simpler language first and then transliterate."
+    ],
+    "techniques": ["human design control", "warning-sign checklist", "prototype in a simpler language"],
+    "quote": "In augmented coding you care about the code",
+    "starter": "Before each step, tell me which test you'll write next and why. If you notice yourself repeating a failed approach, adding functionality I didn't ask for, or wanting to delete, skip or loosen a test, stop and tell me instead of doing it."
+  },
+
+  {
+    "id": "karpathy-guidelines",
+    "title": "Karpathy-inspired coding guidelines",
+    "author": "karpathy",
+    "kind": "rules",
+    "stages": ["rules", "plan"],
+    "tools": ["Claude Code", "Any agent"],
+    "date": "2026-01",
+    "featured": true,
+    "source": { "url": "https://github.com/forrestchang/andrej-karpathy-skills", "label": "andrej-karpathy-skills (CLAUDE.md)" },
+    "license": "MIT",
+    "derived": { "by": "forrestchang (later extended by multica-ai)", "note": "A community CLAUDE.md distilled from Karpathy's January 2026 post on LLM coding failure modes, not written by Karpathy himself.", "original": "https://x.com/karpathy/status/2015883857489522876" },
+    "summary": "Four principles aimed at the classic LLM failure modes: silent assumptions, over-engineering, drive-by edits and vague goals.",
+    "points": [
+      "Think before coding: state assumptions, surface trade-offs, ask when something is ambiguous rather than silently choosing.",
+      "Simplicity first: no speculative features, and no abstractions for code used once.",
+      "Surgical changes: touch only what the request needs; don't tidy adjacent code.",
+      "Goal-driven: turn the task into verifiable success criteria with a short numbered plan."
+    ],
+    "techniques": ["assumption surfacing", "scope discipline", "success criteria"],
+    "quote": "Touch only what you must",
+    "starter": "Before writing code: state your assumptions, and if the request can be read more than one way, list the readings and ask. Write the simplest code that works, with no speculative features or one-use abstractions. Change only the lines the task needs; leave unrelated code, formatting and dead code alone. Define how we'll know it's done (ideally a test) and check it."
+  },
+
+  {
+    "id": "pocock-grilling",
+    "title": "grill-me",
+    "author": "mattpocock",
+    "kind": "skill",
+    "stages": ["interview", "plan"],
+    "tools": ["Claude Code", "Any skills-compatible agent"],
+    "date": null,
+    "featured": true,
+    "source": { "url": "https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md", "label": "mattpocock/skills · grilling (behind /grill-me)" },
+    "license": "MIT",
+    "summary": "A relentless interview that walks the decision tree of your plan, round by round, until you and the agent share one understanding. It went viral for a reason.",
+    "points": [
+      "Model the plan as a tree of decisions; only ask about those whose prerequisites are settled.",
+      "Number each question and include a recommended answer, worded so \"yes\" accepts it.",
+      "Look up facts itself (via a subagent); only real decisions go to you.",
+      "Don't act until you confirm the understanding is shared."
+    ],
+    "techniques": ["decision-tree interview", "recommended defaults", "delegated fact-finding"],
+    "quote": "Interview the user relentlessly until you reach a shared understanding",
+    "starter": "Grill me on this plan before we build anything. Treat it as a tree of decisions and ask about one level at a time, starting with the ones others depend on. Number your questions and give a recommended answer for each, so I can just say yes. Look up anything you can find in the code yourself; only ask me about real decisions. Don't start until we agree."
+  },
+  {
+    "id": "pocock-grill-with-docs",
+    "title": "grill-with-docs",
+    "author": "mattpocock",
+    "kind": "skill",
+    "stages": ["interview", "plan", "context"],
+    "tools": ["Claude Code"],
+    "date": null,
+    "source": { "url": "https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md", "label": "mattpocock/skills · grill-with-docs" },
+    "license": "MIT",
+    "summary": "The grilling interview plus domain modelling: as decisions get made, it writes a shared glossary and architecture decision records.",
+    "points": [
+      "Runs the grilling and domain-modeling skills together.",
+      "Builds a ubiquitous language in GLOSSARY.md as terms come up.",
+      "Records decisions as ADRs that later skills (like tdd) read and respect."
+    ],
+    "techniques": ["skill composition", "ubiquitous language", "ADRs"],
+    "quote": "A relentless interview to sharpen a plan or design",
+    "starter": null
+  },
+  {
+    "id": "pocock-tdd",
+    "title": "tdd (vertical slices)",
+    "author": "mattpocock",
+    "kind": "skill",
+    "stages": ["test", "build"],
+    "tools": ["Claude Code"],
+    "date": null,
+    "source": { "url": "https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md", "label": "mattpocock/skills · tdd" },
+    "license": "MIT",
+    "summary": "Test-first development that produces tests worth keeping: behaviour through public interfaces, seams agreed up front, one thin vertical slice at a time.",
+    "points": [
+      "Test behaviour through public interfaces, never internals.",
+      "Agree with the user on test seams before writing any test.",
+      "Work in vertical slices (one test, one implementation), not all tests first.",
+      "Refactoring belongs in review, not inside the red-green cycle.",
+      "Names anti-patterns: implementation-coupled, tautological and horizontally sliced tests."
+    ],
+    "techniques": ["tracer bullets", "named anti-patterns", "seam agreement"],
+    "quote": "Red before green.",
+    "starter": "Let's do this test-first. First propose where the test seams are (which public interfaces we'll test through) and wait for my OK. Then work one vertical slice at a time: one failing test, the code to pass it, next slice. Test behaviour, not implementation details; no tests that just restate the code."
+  },
+  {
+    "id": "pocock-diagnosing-bugs",
+    "title": "diagnosing-bugs",
+    "author": "mattpocock",
+    "kind": "skill",
+    "stages": ["debug"],
+    "tools": ["Claude Code"],
+    "date": null,
+    "source": { "url": "https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md", "label": "mattpocock/skills · diagnosing-bugs" },
+    "license": "MIT",
+    "summary": "A gated loop for hard bugs and performance regressions: build a fast, deterministic repro first, then falsifiable hypotheses, one variable at a time.",
+    "points": [
+      "Build a fast, deterministic feedback loop that can go red before forming any theory (it lists ten ways, including bisection and differential runs).",
+      "Minimise the repro, then write down 3-5 falsifiable hypotheses.",
+      "Instrument one variable at a time; tag debug logs with a unique prefix and remove them at the end.",
+      "Write a regression test at the right seam before fixing.",
+      "Keep secrets out of output; use env vars for credentials."
+    ],
+    "techniques": ["feedback loop first", "falsifiable hypotheses", "tagged instrumentation"],
+    "quote": "Be aggressive. Be creative. Refuse to give up.",
+    "starter": "Don't guess at a fix. First build the fastest deterministic way to reproduce this bug that clearly fails, and show it failing. Shrink the repro. Then list 3-5 hypotheses that the repro could disprove, and test them one variable at a time with debug logs tagged [DBG]. Once you've found the cause, write a regression test, fix it, and remove the debug logs."
+  },
+
+  {
+    "id": "steipete-agents-md",
+    "title": "Global AGENTS.MD (hard rules)",
+    "author": "steipete",
+    "kind": "rules",
+    "stages": ["rules", "ship"],
+    "tools": ["Codex", "Claude Code"],
+    "date": null,
+    "featured": true,
+    "source": { "url": "https://github.com/steipete/agent-scripts/blob/main/AGENTS.MD", "label": "steipete/agent-scripts · AGENTS.MD" },
+    "license": "MIT",
+    "summary": "One shared instruction file symlinked into every agent's config, with each repo's own AGENTS.md pointing back to it. It keeps only hard rules; workflows live in skills.",
+    "points": [
+      "Communicate in prose and lead with the conclusion; bullets only for truly list-like content.",
+      "Releasing or publishing needs an explicit request; a push or tag isn't a release.",
+      "Never print secrets; external disclosure needs approval of both content and destination.",
+      "Check the git identity (work vs personal) before committing; Conventional Commits; no amending unless asked.",
+      "Routing table from named workflows to skills; cap parallel GitHub reads at four."
+    ],
+    "techniques": ["pointer AGENTS.md", "one file, many agents", "concurrency caps", "identity guardrails"],
+    "quote": "READ ~/Projects/agent-scripts/AGENTS.MD BEFORE ANYTHING (skip if missing).",
+    "starter": "# In each repo's AGENTS.md:\nRead ~/agent-rules/AGENTS.md before anything else (skip if missing).\n\n# In ~/agent-rules/AGENTS.md: only hard rules\n- Lead with the conclusion, in prose.\n- Never print secrets.\n- Don't publish, release or push without an explicit request.\n- Check git author identity before committing.\n- For <workflow>, use the <skill> skill."
+  },
+  {
+    "id": "steipete-inference-speed",
+    "title": "Shipping at inference speed",
+    "author": "steipete",
+    "kind": "workflow",
+    "stages": ["plan", "build", "context"],
+    "tools": ["Codex"],
+    "date": "2025",
+    "source": { "url": "https://steipete.me/posts/2025/shipping-at-inference-speed", "label": "Shipping at inference speed" },
+    "license": null,
+    "summary": "His prompts got shorter as models got better: a screenshot and a few words, a conversation instead of plan mode, and a docs folder the agent is forced to read.",
+    "points": [
+      "Short prompts: attach a screenshot and a sentence instead of a long spec.",
+      "Talk it through first, then say \"build\" (or \"write the plan to docs/\" and then build).",
+      "Keep a docs/ folder per project and a script that makes the agent read the docs relevant to a topic.",
+      "Point at sibling projects (\"look at the other project and do the same\") to reuse solved patterns.",
+      "Tune the agent config: larger tool-output limits, auto-compaction below the context window."
+    ],
+    "techniques": ["conversational planning", "docs as memory", "cross-project reference"],
+    "quote": "write docs to docs/*.md",
+    "starter": "Look at how <sibling project> solves <problem> and do the same here. Talk me through your approach first; don't build until I say build. When we agree, write the plan to docs/<topic>.md."
+  },
+
+  {
+    "id": "armin-discuss",
+    "title": "/discuss",
+    "author": "mitsuhiko",
+    "kind": "command",
+    "stages": ["interview", "plan"],
+    "tools": ["Pi", "Claude Code"],
+    "date": null,
+    "featured": true,
+    "source": { "url": "https://github.com/mitsuhiko/agent-stuff/blob/main/commands/discuss.md", "label": "mitsuhiko/agent-stuff · commands/discuss.md" },
+    "license": "Apache-2.0",
+    "summary": "A planning interviewer that does its homework first, asks a few focused questions per round (each with a recommended default), and stops once the plan can be implemented.",
+    "points": [
+      "Inspect the codebase and docs before asking anything you could look up.",
+      "At most three questions per round, each with a recommended default and a short reason.",
+      "Wait for answers between rounds; settle prerequisite decisions first.",
+      "Finish with agreed decisions, open questions, the recommended approach and the next step.",
+      "Do not implement."
+    ],
+    "techniques": ["homework before questions", "default answers", "hard no-implement stop"],
+    "quote": "Ask at most three focused questions at a time.",
+    "starter": "Let's plan <feature>. First read the relevant code and docs so you don't ask what you could look up. Then ask me at most three focused questions per round, each with your recommended answer and why. Settle foundational decisions first. When the plan is clear, summarise decisions, open questions, the approach and the next step. Don't implement anything."
+  },
+  {
+    "id": "armin-agentic-recommendations",
+    "title": "Agentic coding recommendations",
+    "author": "mitsuhiko",
+    "kind": "workflow",
+    "stages": ["rules", "context", "debug"],
+    "tools": ["Claude Code"],
+    "date": "2025-06-12",
+    "source": { "url": "https://lucumr.pocoo.org/2025/6/12/agentic-coding/", "label": "Agentic Coding Recommendations" },
+    "license": "CC BY-NC 4.0",
+    "summary": "Practical guidance on shaping a codebase and its tools so agents succeed: fast, observable tools, logs the agent can read, and the simplest code that will work.",
+    "points": [
+      "Anything the agent can run is a tool, so make tools fast, loud about misuse and observable.",
+      "Wrap dev services in a Makefile, guard against double starts with a pidfile, and tee logs to a file the agent can read.",
+      "Prefer simple, explicit code: plain SQL, functions over classes, permission checks kept local where agents can see them.",
+      "Be conservative with dependencies; generated code beats a new dependency.",
+      "Parallelise with separate checkouts; refactor before the codebase outgrows the agent."
+    ],
+    "techniques": ["agent-friendly tooling", "logs as observability", "locality of decisions"],
+    "quote": "the dumbest possible thing that will work",
+    "starter": "Set up our dev workflow for agents: a Makefile with targets to start, stop and tail each service; refuse to start a service that's already running (pidfile); write all service logs to files under ./logs that you can read when debugging. Each command should fail loudly with a clear message when misused."
+  },
+
+  {
+    "id": "humanlayer-compaction",
+    "title": "Frequent intentional compaction",
+    "author": "dexhorthy",
+    "kind": "prompt",
+    "stages": ["context"],
+    "tools": ["Claude Code"],
+    "date": "2025",
+    "featured": true,
+    "source": { "url": "https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/ace-fca.md", "label": "Advanced Context Engineering for Coding Agents" },
+    "license": null,
+    "summary": "Don't wait for the context window to fill: regularly write the state of the work to a file and continue in a fresh session from that file.",
+    "points": [
+      "Before context fills, write progress to a file a fresh session can resume from.",
+      "Keep it focused: the end goal, the approach, steps done, and the current failure.",
+      "Aim to keep context utilisation around 40-60%.",
+      "Use subagents mainly to keep searching and reading out of the main context."
+    ],
+    "techniques": ["intentional compaction", "context budgeting", "subagents for isolation"],
+    "quote": "Write everything we did so far to progress.md",
+    "starter": "Write everything we've done so far to progress.md: the end goal, the approach we chose and why, the steps completed, and the exact problem we're stuck on now, with file paths. Write it for a fresh session that has none of this context."
+  },
+  {
+    "id": "humanlayer-rpi",
+    "title": "Research → Plan → Implement",
+    "author": "dexhorthy",
+    "kind": "workflow",
+    "stages": ["context", "plan", "build"],
+    "tools": ["Claude Code"],
+    "date": "2025",
+    "source": { "url": "https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/ace-fca.md", "label": "Advanced Context Engineering for Coding Agents" },
+    "license": null,
+    "summary": "Split each feature into three stages, each producing a Markdown artifact that a human reviews, because one bad line of research becomes thousands of bad lines of code.",
+    "points": [
+      "Research: document how the relevant code works today, without suggesting changes; save the findings.",
+      "Plan: exact phases, files to change and per-phase verification.",
+      "Implement: one phase at a time, verifying before moving on (in a git worktree).",
+      "Put human review on the research and the plan, not just the final diff."
+    ],
+    "techniques": ["stage gates", "artifact review", "worktree isolation"],
+    "quote": null,
+    "starter": "Research only: document how <area> works today, with file:line references, without proposing changes. Save it to research.md.\n\nThen: using research.md, write plan.md with numbered phases. For each phase, list the exact files to change and how we'll verify it (commands, tests).\n\nThen: implement phase 1 only, run its verification, and stop."
+  },
+
+  {
+    "id": "obra-brainstorming",
+    "title": "brainstorming",
+    "author": "obra",
+    "kind": "skill",
+    "stages": ["interview", "plan"],
+    "tools": ["Claude Code"],
+    "date": "2025-10-09",
+    "featured": true,
+    "source": { "url": "https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md", "label": "obra/superpowers · skills/brainstorming" },
+    "license": "MIT",
+    "summary": "Before any code, draw out what you actually want: read the project, ask one question at a time, lay out a few approaches with a recommendation, and play the design back in chunks.",
+    "points": [
+      "Study the project first so you don't ask questions the code already answers.",
+      "One question at a time.",
+      "Lay out two or three approaches, recommend one, and let the user choose.",
+      "Play the design back in chunks of roughly 200-300 words and ask what's wrong or missing.",
+      "Write the design doc and get approval before implementation."
+    ],
+    "techniques": ["Socratic questioning", "option comparison", "incremental playback"],
+    "quote": "Lay out the approaches",
+    "starter": "Before we build <idea>, help me design it. Read the project first. Ask me one question at a time. When you understand the goal, lay out two or three approaches with trade-offs and recommend one. Then present the design in short sections, asking after each whether it's right. Write the approved design to docs/specs/."
+  },
+  {
+    "id": "obra-writing-plans",
+    "title": "writing-plans",
+    "author": "obra",
+    "kind": "skill",
+    "stages": ["plan", "test"],
+    "tools": ["Claude Code"],
+    "date": null,
+    "source": { "url": "https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md", "label": "obra/superpowers · skills/writing-plans" },
+    "license": "MIT",
+    "summary": "Turn an approved spec into a plan detailed enough for an engineer with zero context: file map first, then TDD-shaped tasks where every step leaves no room for guessing.",
+    "points": [
+      "Map the file structure first; each file gets one clear responsibility.",
+      "Tasks follow the same steps: write the failing test, run it, implement, run it, commit.",
+      "Every step should leave the implementer exactly one reasonable thing to write; \"TBD\" counts as failure.",
+      "Self-review for spec coverage, consistent names and types, and a plan that's ballooned past the spec.",
+      "Offer to execute via subagents or inline."
+    ],
+    "techniques": ["zero-context reader", "TDD task template", "self-review checklist"],
+    "quote": "Lines that decide nothing",
+    "starter": "Write an implementation plan for spec.md aimed at a skilled engineer who knows nothing about this codebase. Start with the file map (one responsibility per file). Then numbered tasks, each with: the failing test to write, the command to run it, what to implement, the command to confirm it passes, and the commit. No TBDs. Finally, check that every requirement in the spec is covered."
+  },
+  {
+    "id": "obra-tdd",
+    "title": "test-driven-development",
+    "author": "obra",
+    "kind": "skill",
+    "stages": ["test"],
+    "tools": ["Claude Code"],
+    "date": null,
+    "source": { "url": "https://github.com/obra/superpowers/blob/main/skills/test-driven-development/SKILL.md", "label": "obra/superpowers · skills/test-driven-development" },
+    "license": "MIT",
+    "summary": "TDD as an iron law, complete with a table of the excuses agents use to skip it and why each one is rejected.",
+    "points": [
+      "Write one minimal test, run it, and confirm it fails for the expected reason.",
+      "Write the simplest code that passes; nothing extra.",
+      "Code written before its test gets deleted and redone test-first.",
+      "After green, run the whole suite and report every failure, even unrelated ones.",
+      "Bugs get a reproducing failing test before any fix."
+    ],
+    "techniques": ["iron-law rule", "rationalisation table", "red flags list"],
+    "quote": "NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST",
+    "starter": null
+  },
+  {
+    "id": "obra-systematic-debugging",
+    "title": "systematic-debugging",
+    "author": "obra",
+    "kind": "skill",
+    "stages": ["debug"],
+    "tools": ["Claude Code"],
+    "date": null,
+    "featured": true,
+    "source": { "url": "https://github.com/obra/superpowers/blob/main/skills/systematic-debugging/SKILL.md", "label": "obra/superpowers · skills/systematic-debugging" },
+    "license": "MIT",
+    "summary": "Four phases that force root-cause analysis before any fix, with a circuit breaker: after three failed fixes, question the architecture instead of trying a fourth.",
+    "points": [
+      "Phases in order: investigate the root cause, compare with working code, test one hypothesis with a minimal change, then implement.",
+      "In multi-component systems, log what crosses each boundary and find the failing layer first.",
+      "Failing test before the fix; one change at a time.",
+      "Three failed fixes means stop and rethink the design.",
+      "Thoughts like \"just try changing X\" are red flags that send you back to phase one."
+    ],
+    "techniques": ["phased process", "boundary instrumentation", "failure circuit breaker"],
+    "quote": "NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST",
+    "starter": "Don't propose a fix yet. First find the root cause: reproduce it, add logging at each component boundary to find which layer goes wrong, and compare with a code path that works. State one hypothesis and test it with the smallest possible change. If three fixes in a row fail, stop and tell me what that suggests about the design."
+  },
+
+  {
+    "id": "boris-commit-push-pr",
+    "title": "/commit-push-pr",
+    "author": "bcherny",
+    "kind": "command",
+    "stages": ["ship"],
+    "tools": ["Claude Code"],
+    "date": "2026-01-02",
+    "source": { "url": "https://x.com/bcherny/status/2007179832300581177", "label": "Boris Cherny's setup thread (Jan 2026)" },
+    "license": null,
+    "summary": "A checked-in slash command for the most repeated inner-loop task, which uses inline bash to pre-compute git status and context so the model doesn't spend a round trip finding it.",
+    "points": [
+      "Slash commands live in .claude/commands/ and are committed to git for the whole team.",
+      "Inline bash in the command pre-computes git status and related context.",
+      "One command takes you from finished change to commit, push and PR."
+    ],
+    "techniques": ["precomputed context", "shared commands"],
+    "quote": null,
+    "starter": "---\ndescription: Commit, push and open a PR\n---\nCurrent status: !`git status --short`\nCurrent branch: !`git branch --show-current`\nDiff summary: !`git diff --stat HEAD`\n\nWrite a concise commit message for these changes, commit, push the branch, and open a pull request with a short summary and test notes."
+  },
+  {
+    "id": "boris-shared-claude-md",
+    "title": "Shared, compounding CLAUDE.md",
+    "author": "bcherny",
+    "kind": "workflow",
+    "stages": ["rules", "context"],
+    "tools": ["Claude Code", "GitHub Action"],
+    "date": "2026-01-02",
+    "source": { "url": "https://x.com/bcherny/status/2007179832300581177", "label": "Boris Cherny's setup thread (Jan 2026)" },
+    "license": null,
+    "summary": "The Claude Code team shares one CLAUDE.md in git. Whenever Claude gets something wrong, someone adds a line, often by tagging @claude in code review to do it.",
+    "points": [
+      "One checked-in CLAUDE.md per repo, owned by the whole team.",
+      "Every mistake becomes a note so it doesn't repeat.",
+      "In PR review, tag @claude to add the lesson to CLAUDE.md as part of the PR."
+    ],
+    "techniques": ["living instructions", "lessons from review"],
+    "quote": null,
+    "starter": "@claude add a note to CLAUDE.md so this doesn't happen again: <what went wrong and the right way>. Keep it to one line in the relevant section."
+  },
+  {
+    "id": "boris-verify",
+    "title": "Give Claude a way to verify its work",
+    "author": "bcherny",
+    "kind": "workflow",
+    "stages": ["review", "test"],
+    "tools": ["Claude Code", "Claude in Chrome"],
+    "date": "2026-01-02",
+    "featured": true,
+    "source": { "url": "https://x.com/bcherny/status/2007179832300581177", "label": "Boris Cherny's setup thread (Jan 2026)" },
+    "license": null,
+    "summary": "His single most important tip: give the model a feedback loop. He says it improves the quality of the result 2-3x.",
+    "points": [
+      "Verification can be a bash command, a test suite, or driving a browser or simulator.",
+      "The team tests UI changes with the Chrome extension.",
+      "Common follow-up work lives in subagents: code-simplifier to clean up, verify-app to test end to end.",
+      "For long tasks: a background agent, a Stop hook or a Ralph loop to verify completion deterministically."
+    ],
+    "techniques": ["feedback loops", "verification subagents", "stop hooks"],
+    "quote": null,
+    "starter": "When you finish, verify the change yourself before reporting back: run <test command>, then open <url> in the browser and check that <expected behaviour> works. Report what you ran and what you saw. If anything fails, fix it and verify again."
+  },
+
+  {
+    "id": "addy-spec-first",
+    "title": "Specs before code, one step at a time",
+    "author": "addyosmani",
+    "kind": "workflow",
+    "stages": ["plan", "build"],
+    "tools": ["Claude Code", "Gemini CLI"],
+    "date": "2026-01-04",
+    "source": { "url": "https://addyosmani.com/blog/ai-coding-workflow/", "label": "My LLM coding workflow going into 2026" },
+    "license": null,
+    "summary": "Clarify requirements into a spec, have a reasoning model break it into milestones, critique the plan, then feed it to the agent one step at a time.",
+    "points": [
+      "Have the model ask clarifying questions until requirements and edge cases are settled; compile spec.md.",
+      "Ask a reasoning model for a milestone breakdown, then ask it to critique and refine the plan.",
+      "Implement one step per prompt and test before moving on.",
+      "Keep a prompt-plan file of sequential prompts a tool can work through."
+    ],
+    "techniques": ["spec-first", "plan critique", "incremental chunks"],
+    "quote": "Okay, let's implement Step 1 from the plan",
+    "starter": "Here's spec.md. Break it into milestones and small steps. Then critique your own plan: what's risky, what's missing, what order would de-risk it fastest? Revise it. We'll implement one step at a time, testing each before the next."
+  },
+  {
+    "id": "addy-review-loop",
+    "title": "Human in the loop: verify, test, review",
+    "author": "addyosmani",
+    "kind": "prompt",
+    "stages": ["review", "rules"],
+    "tools": ["Any agent"],
+    "date": "2026-01-04",
+    "source": { "url": "https://addyosmani.com/blog/ai-coding-workflow/", "label": "My LLM coding workflow going into 2026" },
+    "license": null,
+    "summary": "Close the loop on every task: run the tests, feed failures and CI logs back in, and have a second model or session review the first one's code.",
+    "points": [
+      "Run the test suite after each task and have the model debug failures.",
+      "Paste linter output and CI failure logs straight back into the prompt.",
+      "Have a second model or fresh session review the first one's code.",
+      "In rules files, ask it to say when it's unsure rather than invent an answer."
+    ],
+    "techniques": ["cross-model review", "CI as feedback", "uncertainty clause"],
+    "quote": "ask for clarification rather than making up an answer",
+    "starter": "Review this function as if someone else wrote it: errors, edge cases, and improvements. If you're unsure about something, say so instead of guessing."
+  },
+
+  {
+    "id": "beads-ending-session",
+    "title": "Ending a session",
+    "author": "yegge",
+    "kind": "rules",
+    "stages": ["ship", "context"],
+    "tools": ["Any agent", "Beads"],
+    "date": null,
+    "source": { "url": "https://github.com/gastownhall/beads/blob/main/AGENTS.md", "label": "Beads · AGENTS.md · Ending a session" },
+    "license": "MIT",
+    "summary": "A definition of done for an agent's session: run the quality gates, file follow-ups as issues, only push when asked, and report what changed.",
+    "points": [
+      "Run the quality gates the change needs; treat a broken gate on main as top priority.",
+      "Record follow-up work as issues rather than loose notes.",
+      "Commit, push or open a PR only when asked.",
+      "Report changed files, the validation you ran, and what's still open."
+    ],
+    "techniques": ["definition of done", "consented push", "handoff report"],
+    "quote": "Do not push to main.",
+    "starter": "Before you finish: run the checks this change needs (tests, lint, build) and report results. File any follow-up work as issues. Don't commit or push unless I asked. End with: files changed, checks run, and anything still open."
+  },
+  {
+    "id": "beads-tracking",
+    "title": "Track work in Beads, not Markdown TODOs",
+    "author": "yegge",
+    "kind": "rules",
+    "stages": ["context", "plan"],
+    "tools": ["Beads"],
+    "date": null,
+    "source": { "url": "https://github.com/gastownhall/beads", "label": "Beads · README quick start" },
+    "license": "MIT",
+    "summary": "A short block for any project's AGENTS.md that moves task tracking out of Markdown checklists and into a queryable, git-backed issue tracker the agent drives from the CLI.",
+    "points": [
+      "Start by loading workflow context from the tracker.",
+      "Find ready work, claim it, show it, close it, all via CLI commands.",
+      "Store durable project facts with the tracker's memory command.",
+      "Don't keep TODO lists in Markdown files."
+    ],
+    "techniques": ["tool-backed memory", "structured task state"],
+    "quote": "Do not use markdown TODO lists for task tracking.",
+    "starter": null
+  },
+  {
+    "id": "beads-non-interactive",
+    "title": "Non-interactive shell commands",
+    "author": "yegge",
+    "kind": "rules",
+    "stages": ["rules"],
+    "tools": ["Any agent"],
+    "date": null,
+    "source": { "url": "https://github.com/gastownhall/beads/blob/main/AGENTS.md", "label": "Beads · AGENTS.md" },
+    "license": "MIT",
+    "summary": "A small rule that saves hours: agents can't answer interactive prompts, so every command must be run in a form that never waits for input.",
+    "points": [
+      "Force flags on cp, mv and rm so they never ask for confirmation.",
+      "Non-interactive SSH, and -y on package managers.",
+      "Never use commands that open $EDITOR; use the flag-based equivalent."
+    ],
+    "techniques": ["environment-safe defaults"],
+    "quote": "Agents cannot answer prompts.",
+    "starter": "You can't answer interactive prompts. Always run commands non-interactively: use -f/-y style flags, never open an editor or pager (set GIT_EDITOR=true, use --no-pager), and pass all input as arguments."
+  },
+
+  {
+    "id": "every-ce-plan",
+    "title": "/ce-plan",
+    "author": "kieran",
+    "kind": "skill",
+    "stages": ["plan"],
+    "tools": ["Claude Code"],
+    "date": null,
+    "source": { "url": "https://github.com/EveryInc/compound-engineering-plugin/blob/main/skills/ce-plan/SKILL.md", "label": "EveryInc/compound-engineering-plugin · ce-plan" },
+    "license": "MIT",
+    "summary": "Plans the HOW once brainstorming has settled the WHAT, sizing the output to the request and strictly refusing to write production code.",
+    "points": [
+      "Separate roles: brainstorm decides what, plan decides how, work executes.",
+      "Size each request first (direct answer, chat brief or durable plan document); pick the heavier tier when unsure.",
+      "No production code, no test runs during planning.",
+      "Run a document review, then offer a handoff menu."
+    ],
+    "techniques": ["tiered outputs", "phase boundaries", "review before write"],
+    "quote": "Create structured plans for multi-step work",
+    "starter": null
+  },
+  {
+    "id": "every-ce-work",
+    "title": "/ce-work",
+    "author": "kieran",
+    "kind": "skill",
+    "stages": ["build", "ship"],
+    "tools": ["Claude Code"],
+    "date": null,
+    "source": { "url": "https://github.com/EveryInc/compound-engineering-plugin/blob/main/skills/ce-work/SKILL.md", "label": "EveryInc/compound-engineering-plugin · ce-work" },
+    "license": "MIT",
+    "summary": "Executes a plan end to end with local verification, committing each unit with only the files it owns and not stopping at progress updates.",
+    "points": [
+      "Triage the input: a plan path, a work description, or recovery of an earlier run.",
+      "Keep working through every in-scope unit; a progress update is not the end.",
+      "Commit each unit with only its own files, never a blanket commit.",
+      "Finish with simplification, code review and delivery."
+    ],
+    "techniques": ["per-unit commits", "phase gates", "orchestration contract"],
+    "quote": null,
+    "starter": null
+  },
+  {
+    "id": "every-ce-compound",
+    "title": "/ce-compound",
+    "author": "kieran",
+    "kind": "skill",
+    "stages": ["context", "rules"],
+    "tools": ["Claude Code"],
+    "date": null,
+    "featured": true,
+    "source": { "url": "https://github.com/EveryInc/compound-engineering-plugin/blob/main/skills/ce-compound/SKILL.md", "label": "EveryInc/compound-engineering-plugin · ce-compound" },
+    "license": "MIT",
+    "summary": "After solving a problem, capture the lesson in its cheapest durable form (a test, a lint rule, one line of standards, a learning doc) so the next piece of work is easier.",
+    "points": [
+      "Capture only lessons the code, tests and docs don't already show; otherwise write nothing and say why.",
+      "At most one artifact per run, preferring the cheapest enforceable form.",
+      "Update an existing learning rather than duplicating it.",
+      "Don't trigger it for work that went exactly as planned."
+    ],
+    "techniques": ["compounding knowledge", "cheapest durable form", "counterfactual check"],
+    "quote": "Do not auto-invoke it for work that went as first planned.",
+    "starter": "We just solved <problem>. Is there a lesson here that the code, tests and docs don't already make obvious? If not, say so and stop. If so, capture it in the cheapest durable form: a test, a lint rule, one line in our standards, or (last resort) a short learning doc. Update an existing note rather than adding a new one."
+  },
+
+  {
+    "id": "thorsten-agent-tools",
+    "title": "Three tools and a loop",
+    "author": "thorsten",
+    "kind": "tool-spec",
+    "stages": ["build"],
+    "tools": ["Claude API"],
+    "date": "2025-04-15",
+    "source": { "url": "https://ampcode.com/how-to-build-an-agent", "label": "How to Build an Agent (or: The Emperor Has No Clothes)" },
+    "license": null,
+    "summary": "The prompts that matter most in an agent are its tool descriptions. Three well-described tools (read_file, list_files, edit_file) plus a loop make a working coding agent.",
+    "points": [
+      "read_file: says when to use it, what it returns, and not to pass directories.",
+      "list_files: optional path that defaults to the current directory; directories get a trailing slash.",
+      "edit_file: replace old_str with new_str; old_str must match exactly once; create the file if missing.",
+      "The loop: run any tool calls, send results back, repeat until the model replies without tools."
+    ],
+    "techniques": ["descriptions as routing", "string-replace edits", "minimal loop"],
+    "quote": "must match exactly and must only have one match exactly",
+    "starter": null
+  },
+
+  {
+    "id": "anthropic-lean-claude-md",
+    "title": "Keep CLAUDE.md short",
+    "author": "anthropic",
+    "kind": "rules",
+    "stages": ["rules", "context"],
+    "tools": ["Claude Code"],
+    "date": null,
+    "source": { "url": "https://code.claude.com/docs/en/best-practices", "label": "Best practices for Claude Code" },
+    "license": null,
+    "summary": "A CLAUDE.md should hold only what Claude can't learn from the repo: the commands, the conventions and the gotchas. Everything else is noise.",
+    "points": [
+      "Sections: commands (install, run one test, typecheck), conventions, gotchas.",
+      "Test each line: could Claude find this in the code, and would it look?",
+      "Generate a draft with /init; personal preferences go in a gitignored CLAUDE.local.md.",
+      "Rules that must always hold belong in hooks, not prose."
+    ],
+    "techniques": ["lean instructions", "hooks for hard rules"],
+    "quote": null,
+    "starter": "# Commands\n- Install: <cmd>\n- Run one test file: <cmd>\n- Typecheck: <cmd>\n\n# Conventions\n- <only what isn't obvious from the code>\n\n# Gotchas\n- <things that have bitten agents before>"
+  },
+  {
+    "id": "anthropic-interview-spec",
+    "title": "Interview me, then write SPEC.md",
+    "author": "anthropic",
+    "kind": "prompt",
+    "stages": ["interview", "plan"],
+    "tools": ["Claude Code"],
+    "date": null,
+    "source": { "url": "https://code.claude.com/docs/en/best-practices", "label": "Best practices for Claude Code · Brainstorm with Claude first" },
+    "license": null,
+    "summary": "Have Claude ask questions (multiple choice where possible) until it could write the spec, save it, then build in a fresh session from that file.",
+    "points": [
+      "State the feature, and have Claude interview you until it could write the spec.",
+      "Prefer multiple-choice questions to keep answering fast.",
+      "Save the result to SPEC.md.",
+      "Start a new session to build, so implementation begins with a clean context."
+    ],
+    "techniques": ["interview-driven spec", "fresh-context build"],
+    "quote": "Interview me until you could write the spec",
+    "starter": "I want to add <feature>. Interview me until you could write the spec: ask multiple-choice questions where you can, one topic at a time. Then write SPEC.md. Don't implement anything."
+  },
+  {
+    "id": "anthropic-review-against-spec",
+    "title": "Review the diff against the spec",
+    "author": "anthropic",
+    "kind": "prompt",
+    "stages": ["review"],
+    "tools": ["Claude Code"],
+    "date": null,
+    "featured": true,
+    "source": { "url": "https://code.claude.com/docs/en/best-practices", "label": "Best practices for Claude Code · Review against your spec" },
+    "license": null,
+    "summary": "Instead of a generic \"find bugs\" review, have a fresh subagent check the diff requirement by requirement and report only gaps that affect correctness.",
+    "points": [
+      "Use a subagent so the reviewer has fresh context.",
+      "Check every requirement in SPEC.md is implemented and edge cases have tests.",
+      "Report only gaps that affect correctness; explicitly skip style, because a reviewer told to find problems always finds some."
+    ],
+    "techniques": ["spec-anchored review", "fresh-context reviewer", "scope exclusion"],
+    "quote": "check every requirement is implemented",
+    "starter": "Use a subagent to review the current diff against SPEC.md. Check that every requirement is implemented and that edge cases have tests. Report only gaps that affect correctness; skip style and naming."
+  },
+  {
+    "id": "anthropic-specific-prompt",
+    "title": "Make the prompt specific",
+    "author": "anthropic",
+    "kind": "prompt",
+    "stages": ["debug", "test"],
+    "tools": ["Claude Code"],
+    "date": null,
+    "source": { "url": "https://code.claude.com/docs/en/best-practices", "label": "Best practices for Claude Code · Write a specific prompt" },
+    "license": null,
+    "summary": "The difference between \"fix the login bug\" and a prompt that names where to look, describes the symptom, and defines done as a failing test that now passes.",
+    "points": [
+      "Name the file or directory to look in.",
+      "Describe the symptom precisely.",
+      "Define what fixed looks like, ideally a failing test first.",
+      "Supply context directly: @-file references, screenshots, piped command output."
+    ],
+    "techniques": ["define done", "supply context", "test-first fix"],
+    "quote": "look at token refresh in src/auth/",
+    "starter": "Users are <symptom> after <trigger>. Look at <path>. First write a failing test that reproduces it, then fix it so the test passes without breaking the others."
+  }
+]

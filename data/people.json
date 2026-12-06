@@ -1,0 +1,165 @@
+[
+  {
+    "id": "poteto",
+    "name": "Lauren Tan",
+    "handle": "poteto",
+    "bio": "Long-time React core contributor (React Compiler) and author of pstack, the rigor-first skill library for coding agents in Cursor's plugin marketplace.",
+    "known_for": ["pstack", "poteto-mode", "verification-first agents"],
+    "links": { "x": "https://x.com/poteto", "github": "https://github.com/poteto" },
+    "avatar": "https://github.com/poteto.png"
+  },
+  {
+    "id": "simonw",
+    "name": "Simon Willison",
+    "handle": "simonw",
+    "bio": "Co-creator of Django, creator of Datasette and the llm CLI. Writes the most-cited blog on practical, everyday LLM use.",
+    "known_for": ["Agentic Engineering Patterns", "llm CLI", "Datasette"],
+    "links": { "x": "https://x.com/simonw", "github": "https://github.com/simonw", "site": "https://simonwillison.net" },
+    "avatar": "https://github.com/simonw.png"
+  },
+  {
+    "id": "mitchellh",
+    "name": "Mitchell Hashimoto",
+    "handle": "mitchellh",
+    "bio": "Co-founder of HashiCorp (Vagrant, Terraform). Now builds the Ghostty terminal and writes candidly about how he works with agents.",
+    "known_for": ["Ghostty", "harness engineering", "HashiCorp"],
+    "links": { "x": "https://x.com/mitchellh", "github": "https://github.com/mitchellh", "site": "https://mitchellh.com" },
+    "avatar": "https://github.com/mitchellh.png"
+  },
+  {
+    "id": "ghuntley",
+    "name": "Geoffrey Huntley",
+    "handle": "GeoffreyHuntley",
+    "bio": "Originator of the \"Ralph Wiggum\" technique: one prompt file, piped into an agent in an endless loop, with specs and a plan file as the only memory.",
+    "known_for": ["Ralph loop", "specs-driven agents", "CURSED"],
+    "links": { "x": "https://x.com/GeoffreyHuntley", "github": "https://github.com/ghuntley", "site": "https://ghuntley.com" },
+    "avatar": "https://github.com/ghuntley.png"
+  },
+  {
+    "id": "harper",
+    "name": "Harper Reed",
+    "handle": "harper",
+    "bio": "Technologist and former CTO of Obama for America (2012). His brainstorm → spec → prompt-plan → execute workflow is one of the most copied in the field.",
+    "known_for": ["spec.md + prompt_plan.md", "idea honing", "LLM codegen workflow"],
+    "links": { "x": "https://x.com/harper", "github": "https://github.com/harperreed", "site": "https://harper.blog" },
+    "avatar": "https://github.com/harperreed.png"
+  },
+  {
+    "id": "kentbeck",
+    "name": "Kent Beck",
+    "handle": "KentBeck",
+    "bio": "Creator of Extreme Programming, rediscoverer of TDD and author of Tidy First?. Calls his style \"augmented coding\": you still care about the code.",
+    "known_for": ["TDD", "Tidy First", "augmented coding"],
+    "links": { "x": "https://x.com/KentBeck", "github": "https://github.com/KentBeck", "site": "https://newsletter.kentbeck.com" },
+    "avatar": "https://github.com/KentBeck.png"
+  },
+  {
+    "id": "karpathy",
+    "name": "Andrej Karpathy",
+    "handle": "karpathy",
+    "bio": "Founding member of OpenAI and former director of AI at Tesla. Coined \"vibe coding\"; his notes on LLM coding failure modes became a widely used CLAUDE.md.",
+    "known_for": ["vibe coding", "LLM coding pitfalls", "nanoGPT"],
+    "links": { "x": "https://x.com/karpathy", "github": "https://github.com/karpathy", "site": "https://karpathy.ai" },
+    "avatar": "https://github.com/karpathy.png"
+  },
+  {
+    "id": "mattpocock",
+    "name": "Matt Pocock",
+    "handle": "mattpocockuk",
+    "bio": "TypeScript educator (Total TypeScript, AI Hero). His open skills repo, led by the viral grill-me skill, is a go-to source of agent workflows.",
+    "known_for": ["grill-me", "skills repo", "Total TypeScript"],
+    "links": { "x": "https://x.com/mattpocockuk", "github": "https://github.com/mattpocock", "site": "https://aihero.dev" },
+    "avatar": "https://github.com/mattpocock.png"
+  },
+  {
+    "id": "steipete",
+    "name": "Peter Steinberger",
+    "handle": "steipete",
+    "bio": "Founder of PSPDFKit. Publishes his global agent rules and skills openly and writes about \"shipping at inference speed\" with many agents at once.",
+    "known_for": ["agent-scripts", "AGENTS.MD", "shipping at inference speed"],
+    "links": { "x": "https://x.com/steipete", "github": "https://github.com/steipete", "site": "https://steipete.me" },
+    "avatar": "https://github.com/steipete.png"
+  },
+  {
+    "id": "mitsuhiko",
+    "name": "Armin Ronacher",
+    "handle": "mitsuhiko",
+    "bio": "Creator of Flask, Jinja and Click. Writes some of the most grounded essays on agentic coding and shares his commands and skills in agent-stuff.",
+    "known_for": ["Flask", "agent-stuff", "Agentic Coding Recommendations"],
+    "links": { "x": "https://x.com/mitsuhiko", "github": "https://github.com/mitsuhiko", "site": "https://lucumr.pocoo.org" },
+    "avatar": "https://github.com/mitsuhiko.png"
+  },
+  {
+    "id": "dexhorthy",
+    "name": "Dex Horthy",
+    "handle": "dexhorthy",
+    "bio": "Founder of HumanLayer and author of 12-Factor Agents. Popularised research → plan → implement and \"frequent intentional compaction\".",
+    "known_for": ["12-Factor Agents", "research/plan/implement", "context engineering"],
+    "links": { "x": "https://x.com/dexhorthy", "github": "https://github.com/dexhorthy" },
+    "avatar": "https://github.com/dexhorthy.png"
+  },
+  {
+    "id": "obra",
+    "name": "Jesse Vincent",
+    "handle": "obra",
+    "bio": "Creator of Request Tracker and co-founder of Keyboardio. Author of Superpowers, a skills library that gives coding agents a disciplined engineering process.",
+    "known_for": ["Superpowers", "brainstorm → plan → implement", "skills"],
+    "links": { "x": "https://x.com/obra", "github": "https://github.com/obra", "site": "https://blog.fsck.com" },
+    "avatar": "https://github.com/obra.png"
+  },
+  {
+    "id": "bcherny",
+    "name": "Boris Cherny",
+    "handle": "bcherny",
+    "bio": "Creator of Claude Code at Anthropic. His thread on his own \"surprisingly vanilla\" setup is the canonical reference for how the tool's author uses it.",
+    "known_for": ["Claude Code", "shared CLAUDE.md", "verification loops"],
+    "links": { "x": "https://x.com/bcherny", "github": "https://github.com/bcherny" },
+    "avatar": "https://github.com/bcherny.png"
+  },
+  {
+    "id": "addyosmani",
+    "name": "Addy Osmani",
+    "handle": "addyosmani",
+    "bio": "Engineering leader at Google, long known for Chrome and web performance work. Writes practical, widely shared guides on AI-assisted engineering.",
+    "known_for": ["AI coding workflow", "web performance", "Learning JavaScript Design Patterns"],
+    "links": { "x": "https://x.com/addyosmani", "github": "https://github.com/addyosmani", "site": "https://addyosmani.com" },
+    "avatar": "https://github.com/addyosmani.png"
+  },
+  {
+    "id": "yegge",
+    "name": "Steve Yegge",
+    "handle": "Steve_Yegge",
+    "bio": "Veteran of Amazon and Google, famous for his essays. Builds Beads, a git-backed issue tracker designed for coding agents.",
+    "known_for": ["Beads", "Gas Town", "vibe coding book"],
+    "links": { "x": "https://x.com/Steve_Yegge", "github": "https://github.com/steveyegge" },
+    "avatar": "https://github.com/steveyegge.png"
+  },
+  {
+    "id": "kieran",
+    "name": "Kieran Klaassen",
+    "handle": "kieranklaassen",
+    "bio": "Builds Cora at Every and co-maintains the Compound Engineering plugin, whose idea is that every unit of work should make the next one easier.",
+    "known_for": ["compound engineering", "Cora", "plan → work → compound"],
+    "links": { "x": "https://x.com/kieranklaassen", "github": "https://github.com/kieranklaassen" },
+    "avatar": "https://github.com/kieranklaassen.png"
+  },
+  {
+    "id": "thorsten",
+    "name": "Thorsten Ball",
+    "handle": "thorstenball",
+    "bio": "Author of Writing an Interpreter in Go and an engineer on Amp. Showed that a working coding agent is a loop and a few hundred lines of code.",
+    "known_for": ["How to Build an Agent", "Amp", "Writing an Interpreter in Go"],
+    "links": { "x": "https://x.com/thorstenball", "github": "https://github.com/mrnugget", "site": "https://thorstenball.com" },
+    "avatar": "https://github.com/mrnugget.png"
+  },
+  {
+    "id": "anthropic",
+    "name": "Claude Code team",
+    "handle": "AnthropicAI",
+    "org": true,
+    "bio": "The Anthropic team behind Claude Code. Their best-practices guide is the reference for CLAUDE.md, spec interviews and spec-anchored review.",
+    "known_for": ["Claude Code best practices", "CLAUDE.md", "hooks & skills"],
+    "links": { "x": "https://x.com/AnthropicAI", "github": "https://github.com/anthropics", "site": "https://code.claude.com/docs/en/best-practices" },
+    "avatar": "https://github.com/anthropics.png"
+  }
+]
