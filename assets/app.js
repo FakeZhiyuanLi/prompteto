@@ -119,7 +119,7 @@ function initials(name) {
 }
 function avatar(person, size = '') {
   if (!person) return '';
-  return `<span class="avatar ${size}" data-initials="${esc(initials(person.name))}">${person.avatar ? `<img src="${esc(person.avatar)}${person.avatar.includes('github.com') ? '?size=96' : ''}" alt="" loading="lazy" decoding="async" onerror="this.parentElement.textContent=this.parentElement.dataset.initials">` : esc(initials(person.name))}</span>`;
+  return `<span class="avatar ${size}" data-initials="${esc(initials(person.name))}">${person.avatar ? `<img src="${esc(person.avatar)}${person.avatar.includes('github.com') ? '?size=96' : ''}" alt="" loading="lazy" decoding="async">` : esc(initials(person.name))}</span>`;
 }
 function fmtDate(d) {
   if (!d) return '';
@@ -330,7 +330,6 @@ function renderDrawer() {
         <div class="more">${more.map((m) => `<button type="button" data-open="${esc(m.id)}">${esc(m.title)}<span class="k">${esc(KINDS[m.kind])}</span></button>`).join('')}</div>` : ''}
     </div>`;
 
-  hydrateAvatars(drawer);
   if (drawer.hidden) {
     lastFocus = document.activeElement;
     drawer.hidden = false; scrim.hidden = false;
@@ -340,16 +339,14 @@ function renderDrawer() {
   drawer.focus({ preventScroll: true });
 }
 
-function hydrateAvatars(root = document) {
-  root.querySelectorAll('.avatar img').forEach((img) => {
-    if (img.dataset.bound) return;
-    img.dataset.bound = '1';
-    img.addEventListener('error', () => {
-      const span = img.parentElement;
-      span.textContent = span.dataset.initials;
-    }, { once: true });
-  });
-}
+// Broken avatar images fall back to initials. Error events don't bubble, so
+// listen in the capture phase (keeps the page free of inline handlers for CSP).
+document.addEventListener('error', (e) => {
+  const img = e.target;
+  if (img instanceof HTMLImageElement && img.parentElement?.classList.contains('avatar')) {
+    img.parentElement.textContent = img.parentElement.dataset.initials;
+  }
+}, true);
 
 // ── Orchestration ─────────────────────────────────────
 function render() {
@@ -367,7 +364,6 @@ function render() {
     } else {
       renderPeople();
     }
-    hydrateAvatars();
   }
   renderDrawer();
   $('#q').value = state.q;

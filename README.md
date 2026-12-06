@@ -91,7 +91,13 @@ node scripts/validate.mjs
 
 ## Deploying
 
-The site is plain static files, so GitHub Pages works as is: Settings → Pages → *Deploy from a branch* → `main` / root. The `.nojekyll` file makes sure everything is served unchanged.
+Live at **<https://prompteto.betanine.dev/>**, served as static files by nginx on the `vps1` server. The [`deploy/`](deploy/) folder holds everything:
+
+- `deploy/release.sh <rev>` publishes a committed revision (only `index.html`, `assets/` and `data/`) into a timestamped release folder and switches the `current` symlink. Roll back by pointing `current` at an earlier release.
+- `deploy/setup.sh` is run once with sudo: it installs the nginx site and gets a Let's Encrypt certificate.
+- `deploy/prompteto.betanine.dev.conf` sets a strict Content-Security-Policy. The page has no inline scripts or handlers; it loads only Google Fonts and GitHub avatars from other origins.
+
+It also works on GitHub Pages as is (Settings → Pages → `main` / root).
 
 ## License
 
